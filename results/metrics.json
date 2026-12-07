@@ -1,0 +1,74 @@
+{
+  "dataset": {
+    "rows_raw": 284807,
+    "duplicates_removed": 1081,
+    "rows_used": 283726,
+    "fraud_cases_used": 473
+  },
+  "split": {
+    "train": 141862,
+    "validation": 70932,
+    "test": 70932
+  },
+  "validation_comparison": [
+    {
+      "model": "RandomForest + SMOTE",
+      "PR-AUC": 0.7462,
+      "ROC-AUC": 0.9777
+    },
+    {
+      "model": "LogReg (no resampling)",
+      "PR-AUC": 0.742,
+      "ROC-AUC": 0.9755
+    },
+    {
+      "model": "LogReg + SMOTE",
+      "PR-AUC": 0.7059,
+      "ROC-AUC": 0.9551
+    },
+    {
+      "model": "HistGradientBoosting (class weights)",
+      "PR-AUC": 0.6769,
+      "ROC-AUC": 0.9447
+    }
+  ],
+  "selected_model": "RandomForest + SMOTE",
+  "threshold": {
+    "target_recall": 0.8,
+    "chosen": 0.599762890446092,
+    "min_cost_illustrative": 0.5870424103556328,
+    "cost_fn": 100.0,
+    "cost_fp": 5.0
+  },
+  "test": {
+    "precision": 0.7581,
+    "recall": 0.7966,
+    "f1": 0.7769,
+    "pr_auc": 0.7628,
+    "roc_auc": 0.9796,
+    "tp": 94,
+    "fp": 30,
+    "fn": 24,
+    "tn": 70784,
+    "precision_95ci": [
+      0.6785714285714286,
+      0.8296516007532956
+    ],
+    "recall_95ci": [
+      0.7217921853814865,
+      0.8695652173913043
+    ]
+  },
+  "top_features": {
+    "V3": 0.2485,
+    "V4": 0.1662,
+    "V14": 0.1614,
+    "V12": 0.1579,
+    "V11": 0.0945,
+    "V17": 0.0751,
+    "V10": 0.0573,
+    "V16": 0.0555,
+    "V26": 0.0311,
+    "V9": 0.0213
+  }
+}
